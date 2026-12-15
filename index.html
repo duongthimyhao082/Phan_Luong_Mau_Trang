@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Portfolio cá nhân của Phan Lương Mẫu Trang</title>
+    <script>
+        if (!window.location.search.includes('v=44')) {
+            const sep = window.location.search ? '&' : '?';
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=44' + window.location.hash);
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #0ea5e9;
+            --accent-dark: #0284c7;
+            --dark-bar: #0f172a;
+            --bg: #ffffff;
+            --soft-bg: #f0f9ff;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #bae6fd;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.65; }
+
+        header {
+            background: var(--dark-bar);
+            color: #ffffff;
+            padding: 14px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
+        }
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #38bdf8;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 14px;
+        }
+        nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        nav a:hover {
+            color: #38bdf8;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .sound-btn {
+            background: rgba(14, 165, 233, 0.22);
+            color: #bae6fd;
+            border: 1px solid #38bdf8;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sound-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #082f49 0%, #0369a1 52%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 52px 20px 54px;
+        }
+        .avatar-circle {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border: 4px solid #7dd3fc;
+            box-shadow: 0 8px 24px rgba(8, 47, 73, 0.45);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .avatar-circle svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .hero h1 {
+            font-size: 2.15rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+        .hero p {
+            max-width: 660px;
+            margin: 0 auto 22px;
+            color: #e0f2fe;
+            font-size: 1.03rem;
+        }
+        .highlight-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .h-tag {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(186, 230, 253, 0.55);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .btn-main {
+            background: #0ea5e9;
+            color: #ffffff;
+            border: 2px solid #7dd3fc;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-main:hover { background: #0284c7; }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 11px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+        .social-row span {
+            background: rgba(8, 47, 73, 0.42);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        section { padding: 48px 6%; }
+        .section-banner {
+            border-radius: 16px;
+            padding: 24px 18px;
+            margin-bottom: 26px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(2, 132, 199, 0.18);
+        }
+        .banner-about { background: linear-gradient(135deg, #0f172a 0%, #0369a1 52%, #0284c7 100%); }
+        .banner-skills { background: linear-gradient(135deg, #082f49 0%, #0284c7 55%, #06b6d4 100%); }
+        .banner-projects { background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #38bdf8 100%); }
+        .banner-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+        }
+        .section-banner h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .section-banner p {
+            font-size: 0.94rem;
+            color: #e0f2fe;
+        }
+
+        .intro-box { text-align: center; max-width: 720px; margin: 0 auto; }
+        .intro-box h2 {
+            color: var(--primary);
+            font-size: 1.95rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 20px 0 14px;
+            text-align: left;
+        }
+        .info-item {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-item.dream-card {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+        }
+        .info-item strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+        .info-item.dream-card strong {
+            color: #0c4a6e;
+        }
+        .info-item span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .btn-resume {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 13px 24px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .btn-resume:hover { background: var(--primary-dark); }
+
+        .skills-wrap {
+            background: var(--soft-bg);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-heading {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 28px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 86px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .skill-item { margin-bottom: 20px; }
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .skill-percent { color: var(--primary-dark); font-weight: 800; }
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: #e0f2fe;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            border-radius: 999px;
+        }
+
+        .career-box {
+            margin-top: 28px;
+            background: #e0f2fe;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            border: 1px solid #7dd3fc;
+        }
+        .career-box h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            margin-bottom: 14px;
+        }
+        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 680px; margin: 0 auto; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .project-thumb {
+            height: 190px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+            position: relative;
+        }
+        .pt-1 { background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #38bdf8 100%); }
+        .pt-2 { background: linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 100%); }
+        .pt-3 { background: linear-gradient(135deg, #075985 0%, #06b6d4 100%); }
+        .pt-4 { background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%); }
+        .pt-5 { background: linear-gradient(135deg, #082f49 0%, #38bdf8 100%); }
+        .pt-6 { background: linear-gradient(135deg, #0369a1 0%, #22d3ee 100%); }
+        .pt-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .pt-badge {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .project-sample-img {
+            width: 100%;
+            height: 104px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 14px rgba(8, 47, 73, 0.2);
+        }
+        .project-sample-img svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .pt-label { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+
+        .project-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .project-body h4 { font-size: 1.2rem; color: #0f172a; margin-bottom: 6px; }
+        .tech-line {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .project-body p { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; flex: 1; }
+        .btn-live {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .btn-live:hover { background: var(--primary-dark); }
+
+        footer {
+            background: var(--dark-bar);
+            color: #ffffff;
+            text-align: center;
+            padding: 26px 16px;
+            margin-top: 20px;
+        }
+        footer p { font-size: 0.95rem; }
+        footer .sub { color: #bae6fd; font-size: 0.86rem; margin-top: 6px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">Mẫu<br>Trang</div>
+        <nav>
+            <a href="#about" onclick="playClickSound()">Về bản thân</a>
+            <a href="#skills" onclick="playClickSound()">Tóm tắt</a>
+            <a href="#projects" onclick="playClickSound()">Dự án</a>
+            <a href="#contact" onclick="playClickSound()">Liên hệ</a>
+            <button type="button" class="sound-btn" id="soundToggle" onclick="toggleMusic()">♪ Nhạc xương rồng: Tắt</button>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="avatar-circle" aria-label="Ảnh đại diện tone xanh biển nhạc của Phan Lương Mẫu Trang" onclick="playChimeSound()">
+            <svg viewBox="0 0 132 132" role="img" aria-label="Ảnh đại diện tone xanh biển nhạc">
+                <defs>
+                    <linearGradient id="oceanBlueBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0284c7"/>
+                        <stop offset="55%" stop-color="#0ea5e9"/>
+                        <stop offset="100%" stop-color="#38bdf8"/>
+                    </linearGradient>
+                </defs>
+                <rect width="132" height="132" fill="url(#oceanBlueBg)"/>
+                <path d="M0 98 Q33 84 66 98 T132 98 L132 132 L0 132 Z" fill="#0369a1" fill-opacity="0.65"/>
+                <path d="M0 108 Q33 96 66 108 T132 108 L132 132 L0 132 Z" fill="#082f49" fill-opacity="0.55"/>
+                <circle cx="32" cy="34" r="14" fill="#e0f2fe" fill-opacity="0.28"/>
+                <path d="M29 41 L29 28 L39 26 L39 39" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="26.5" cy="41" r="3" fill="#ffffff"/>
+                <circle cx="36.5" cy="39" r="3" fill="#ffffff"/>
+                <path d="M98 44 L98 30 L108 28 L108 42" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="95.5" cy="44" r="3" fill="#ffffff"/>
+                <circle cx="105.5" cy="42" r="3" fill="#ffffff"/>
+                <path d="M28 132 C30 104, 46 93, 66 93 C86 93, 102 104, 104 132 Z" fill="#f0f9ff"/>
+                <path d="M51 94 L66 112 L81 94" fill="#38bdf8"/>
+                <rect x="57" y="78" width="18" height="18" rx="7" fill="#f1c29b"/>
+                <path d="M40 58 C40 33, 92 33, 92 58 L94 82 L38 82 Z" fill="#0c4a6e"/>
+                <ellipse cx="66" cy="60" rx="22" ry="25" fill="#fbd3b0"/>
+                <path d="M43 56 C45 35, 87 35, 89 56 C83 45, 75 42, 66 42 C57 42, 49 45, 43 56 Z" fill="#0c4a6e"/>
+                <circle cx="57" cy="60" r="3.2" fill="#0f172a"/>
+                <circle cx="75" cy="60" r="3.2" fill="#0f172a"/>
+                <path d="M52 53 Q57 50 62 53" stroke="#0c4a6e" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                <path d="M70 53 Q75 50 80 53" stroke="#0c4a6e" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+                <path d="M60 71 Q66 76 72 71" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1>Xin chào, tôi là Phan Lương Mẫu Trang</h1>
+        <p>Học sinh lớp 12C1 | Yêu thích môn Toán, mang tinh thần năng động cùng giai điệu nhạc xương rồng và sắc xanh biển nhạc.</p>
+        <div class="highlight-tags">
+            <span class="h-tag">📐 Môn yêu thích: Môn Toán</span>
+            <span class="h-tag">🌵 ♪ Nhạc xương rồng</span>
+            <span class="h-tag">🌊 Tone xanh biển nhạc</span>
+        </div>
+        <div class="hero-actions">
+            <a class="btn-main" href="#projects" onclick="playChimeSound()">XEM DỰ ÁN CỦA TÔI</a>
+            <a class="btn-outline" href="#contact" onclick="playClickSound()">LIÊN HỆ NGAY</a>
+        </div>
+        <div class="social-row">
+            <span>🎓 12C1</span>
+            <span>📐 Môn Toán</span>
+            <span>🌵 ♪ Nhạc xương rồng • 🌊 Xanh biển nhạc</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="section-banner banner-about">
+            <span class="banner-pill">BANNER GIỚI THIỆU</span>
+            <h3>Môn Toán • Nhạc xương rồng • Tone xanh biển nhạc</h3>
+            <p>Hồ sơ cá nhân tổng hợp tư duy môn Toán, cảm hứng nhạc xương rồng và phong cách xanh biển nhạc của lớp 12C1</p>
+        </div>
+        <div class="intro-box">
+            <h2>Xin chào! Tôi là Mẫu Trang</h2>
+            <p>Tôi là Phan Lương Mẫu Trang, học sinh lớp 12C1 với môn học yêu thích là môn Toán, cảm hứng từ nhạc xương rồng và sắc xanh biển nhạc tươi mát.</p>
+
+            <div class="info-cards">
+                <div class="info-item dream-card">
+                    <strong>📐 Môn học yêu thích: Môn Toán</strong>
+                    <span>Yêu thích tư duy logic, khám phá quy luật, giải bài toán và rèn luyện độ chính xác cao.</span>
+                </div>
+                <div class="info-item">
+                    <strong>🌵 ♪ Nhạc xương rồng</strong>
+                    <span>Giai điệu tiết tấu rộn ràng, bền bỉ và tươi sáng giúp giữ năng lượng tích cực mỗi ngày.</span>
+                </div>
+                <div class="info-item">
+                    <strong>🌊 Tone xanh biển nhạc</strong>
+                    <span>Kết hợp sắc xanh đại dương sâu lắng với nhịp điệu âm nhạc trẻ trung, rõ nét.</span>
+                </div>
+            </div>
+
+            <p>Sự mạch lạc của môn Toán cùng nhịp điệu tươi mới từ nhạc xương rồng giúp tôi học tập tập trung và giữ tinh thần sáng tạo trong năm lớp 12.</p>
+            <a class="btn-resume" href="#skills" onclick="playChimeSound()">TẢI TÓM TẮT (RESUME) ↓</a>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-wrap">
+        <div class="section-banner banner-skills">
+            <span class="banner-pill">BANNER KỸ NĂNG</span>
+            <h3>Tư duy môn Toán • Nhịp điệu nhạc xương rồng • Sáng tạo xanh biển nhạc</h3>
+            <p>Rèn luyện tư duy logic và hoàn thành tốt năm học lớp 12</p>
+        </div>
+
+        <h2 class="section-heading">Kỹ năng chuyên môn</h2>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Môn Toán &amp; Tư duy giải quyết bài toán</span>
+                <span class="skill-percent">94%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 94%;"></div>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Cảm thụ nhịp điệu &amp; Tinh thần nhạc xương rồng</span>
+                <span class="skill-percent">90%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 90%;"></div>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Trình bày khoa học &amp; Làm việc nhóm 12C1</span>
+                <span class="skill-percent">89%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 89%;"></div>
+            </div>
+        </div>
+
+        <div class="career-box">
+            <h3>MỤC TIÊU HỌC TẬP &amp; ĐỊNH HƯỚNG — MÔN TOÁN</h3>
+            <p>Mục tiêu ngắn hạn là ôn tập vững vàng môn học yêu thích là môn Toán, rèn tốc độ và độ chính xác để đạt kết quả cao trong năm học lớp 12. Dài hạn, tiếp tục phát huy tư duy toán học và tinh thần bền bỉ, tươi vui như nhạc xương rồng trên chặng đường sắp tới.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-banner banner-projects">
+            <span class="banner-pill">BANNER DỰ ÁN</span>
+            <h3>Hoạt động rèn luyện &amp; Sản phẩm tiêu biểu</h3>
+            <p>Gắn kết môn Toán, nhạc xương rồng, tone xanh biển nhạc và học tập lớp 12C1</p>
+        </div>
+
+        <h2 class="section-heading">CÁC DỰ ÁN ĐÃ THỰC HIỆN</h2>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-thumb pt-1">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 01</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án môn Toán">
+                            <rect width="320" height="104" fill="#082f49" fill-opacity="0.35"/>
+                            <polygon points="88,24 58,76 118,76" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+                            <rect x="142" y="30" width="46" height="46" rx="8" fill="#e0f2fe" fill-opacity="0.92"/>
+                            <line x1="154" y1="53" x2="176" y2="53" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="165" y1="42" x2="165" y2="64" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round"/>
+                            <circle cx="238" cy="53" r="22" fill="#38bdf8" fill-opacity="0.35" stroke="#ffffff" stroke-width="2.5"/>
+                            <path d="M228 53 L248 53 M241 46 L248 53 L241 60" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Chinh phục &amp; Ôn luyện Môn Toán</div>
+                </div>
+                <div class="project-body">
+                    <h4>Chinh phục &amp; Tổng hợp Môn Toán 12</h4>
+                    <div class="tech-line">Môn học yêu thích | Môn Toán</div>
+                    <p>Hệ thống công thức, phương pháp giải nhanh và luyện tập chuyên đề môn Toán lớp 12.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb pt-2">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 02</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án nhạc xương rồng">
+                            <rect width="320" height="104" fill="#0c4a6e" fill-opacity="0.35"/>
+                            <rect x="92" y="34" width="18" height="46" rx="9" fill="#7dd3fc"/>
+                            <path d="M92 54 C76 54, 76 38, 86 38" stroke="#bae6fd" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <path d="M110 58 C126 58, 126 44, 116 44" stroke="#bae6fd" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <path d="M168 66 L168 30 L194 25 L194 61" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="163" cy="66" r="5.5" fill="#ffffff"/>
+                            <circle cx="189" cy="61" r="5.5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Giai điệu Nhạc xương rồng</div>
+                </div>
+                <div class="project-body">
+                    <h4>Bộ sưu tập &amp; Nhịp điệu Nhạc xương rồng</h4>
+                    <div class="tech-line">♪ Nhạc xương rồng | Năng lượng &amp; Nhịp điệu</div>
+                    <p>Khám phá các giai điệu nhạc xương rồng rộn ràng, tạo cảm hứng học tập và thư giãn hiệu quả.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb pt-3">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 03</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án tone xanh biển nhạc">
+                            <rect width="320" height="104" fill="#082f49" fill-opacity="0.35"/>
+                            <path d="M40 62 Q80 42 120 62 T200 62 T280 62" stroke="#e0f2fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M40 76 Q80 56 120 76 T200 76 T280 76" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <circle cx="160" cy="34" r="14" fill="#ffffff" fill-opacity="0.22"/>
+                            <path d="M156 41 L156 27 L166 25 L166 39" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <circle cx="153.5" cy="41" r="3" fill="#ffffff"/>
+                            <circle cx="163.5" cy="39" r="3" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Concept Tone Xanh biển nhạc</div>
+                </div>
+                <div class="project-body">
+                    <h4>Thiết kế Giao diện Tone Xanh biển nhạc</h4>
+                    <div class="tech-line">Tone xanh biển nhạc | Mát mẻ &amp; Rõ nét</div>
+                    <p>Phối màu xanh đại dương kết hợp yếu tố âm nhạc tạo nên bản sắc thị giác hài hòa cho trang cá nhân.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb pt-4">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 04</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án website portfolio">
+                            <rect width="320" height="104" fill="#082f49" fill-opacity="0.35"/>
+                            <rect x="78" y="18" width="164" height="58" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="94" cy="28" r="3" fill="#38bdf8"/>
+                            <circle cx="104" cy="28" r="3" fill="#7dd3fc"/>
+                            <circle cx="114" cy="28" r="3" fill="#e0f2fe"/>
+                            <rect x="92" y="38" width="66" height="6" rx="3" fill="#38bdf8"/>
+                            <rect x="92" y="50" width="96" height="5" rx="2.5" fill="#bae6fd"/>
+                            <rect x="92" y="60" width="76" height="5" rx="2.5" fill="#0ea5e9"/>
+                            <rect x="62" y="76" width="196" height="8" rx="4" fill="#e0f2fe"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Website Portfolio Cá nhân</div>
+                </div>
+                <div class="project-body">
+                    <h4>Website Portfolio Cá Nhân</h4>
+                    <div class="tech-line">HTML5 | CSS3 | JavaScript | Web Audio</div>
+                    <p>Xây dựng trang hồ sơ cá nhân tích hợp âm thanh tương tác và xuất bản trực tuyến trên GitHub Pages.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb pt-5">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 05</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án sổ tay ôn tập 12">
+                            <rect width="320" height="104" fill="#082f49" fill-opacity="0.35"/>
+                            <rect x="96" y="18" width="128" height="68" rx="8" fill="#ffffff" fill-opacity="0.95"/>
+                            <rect x="96" y="18" width="22" height="68" rx="6" fill="#0284c7"/>
+                            <line x1="132" y1="36" x2="204" y2="36" stroke="#0369a1" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="132" y1="52" x2="194" y2="52" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="132" y1="68" x2="176" y2="68" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Sổ tay &amp; Đề cương 12</div>
+                </div>
+                <div class="project-body">
+                    <h4>Sổ tay Tổng hợp &amp; Đề cương Ôn tập</h4>
+                    <div class="tech-line">Tài liệu học tập | Ôn luyện 12</div>
+                    <p>Biên soạn tài liệu tóm tắt kiến thức cốt lõi, ghi chú quan trọng và bài tập luyện tập lớp 12.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-thumb pt-6">
+                    <div class="pt-top">
+                        <span class="pt-badge">Dự án 06</span>
+                    </div>
+                    <div class="project-sample-img">
+                        <svg viewBox="0 0 320 104" role="img" aria-label="Ảnh ví dụ dự án hoạt động nhóm 12C1">
+                            <rect width="320" height="104" fill="#082f49" fill-opacity="0.35"/>
+                            <circle cx="105" cy="40" r="14" fill="#e0f2fe"/>
+                            <path d="M84 78 C86 60, 126 60, 126 78 Z" fill="#38bdf8"/>
+                            <circle cx="160" cy="36" r="16" fill="#ffffff"/>
+                            <path d="M136 78 C139 57, 181 57, 184 78 Z" fill="#7dd3fc"/>
+                            <circle cx="215" cy="40" r="14" fill="#e0f2fe"/>
+                            <path d="M194 78 C194 60, 234 60, 236 78 Z" fill="#0ea5e9"/>
+                        </svg>
+                    </div>
+                    <div class="pt-label">Hoạt động &amp; Dự án Nhóm 12C1</div>
+                </div>
+                <div class="project-body">
+                    <h4>Dự án Học tập &amp; Hoạt động Nhóm</h4>
+                    <div class="tech-line">Làm việc nhóm | Lớp 12C1</div>
+                    <p>Phối hợp cùng tập thể lớp 12C1 xây dựng nội dung, thuyết trình và hoàn thành các bài tập dự án đúng hạn.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p><strong>Phan Lương Mẫu Trang</strong> • Lớp 12C1 (2026 - 2027)</p>
+        <p class="sub">Email: mantrangnh@gmail.com | Môn yêu thích: Môn Toán • ♪ Nhạc xương rồng • Tone xanh biển nhạc</p>
+    </footer>
+
+    <script>
+        let audioCtx = null;
+        let musicTimer = null;
+        let isMusicOn = false;
+        let noteStep = 0;
+        let welcomed = false;
+
+        function getAudioContext() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, volume, type, delay) {
+            setTimeout(() => {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type || 'triangle';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(volume || 0.045, ctx.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration + 0.02);
+            }, delay || 0);
+        }
+
+        function playClickSound() {
+            playTone(659.25, 0.1, 0.05, 'triangle', 0);
+            playTone(987.77, 0.12, 0.04, 'triangle', 60);
+        }
+
+        function playChimeSound() {
+            playTone(587.33, 0.13, 0.05, 'triangle', 0);
+            playTone(880.0, 0.14, 0.045, 'triangle', 75);
+            playTone(1174.66, 0.2, 0.04, 'sine', 150);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('soundToggle');
+            // Giai điệu mang nhịp điệu rộn ràng, tươi sáng cho Nhạc xương rồng
+            const cactusNotes = [587.33, 739.99, 880.0, 1174.66, 987.77, 880.0, 739.99, 880.0];
+            isMusicOn = !isMusicOn;
+
+            if (isMusicOn) {
+                playChimeSound();
+                btn.textContent = '♪ Nhạc xương rồng: Bật';
+                btn.classList.add('active');
+                musicTimer = setInterval(() => {
+                    playTone(cactusNotes[noteStep % cactusNotes.length], 0.34, 0.036, 'triangle', 0);
+                    noteStep++;
+                }, 420);
+            } else {
+                clearInterval(musicTimer);
+                musicTimer = null;
+                btn.textContent = '♪ Nhạc xương rồng: Tắt';
+                btn.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (!welcomed) {
+                welcomed = true;
+                playTone(587.33, 0.12, 0.03, 'triangle', 0);
+                playTone(880.0, 0.15, 0.03, 'triangle', 80);
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
