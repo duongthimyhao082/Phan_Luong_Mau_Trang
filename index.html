@@ -6,9 +6,9 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>Portfolio cá nhân của Phan Lương Mẫu Trang</title>
     <script>
-        if (!window.location.search.includes('v=44')) {
+        if (!window.location.search.includes('v=45')) {
             const sep = window.location.search ? '&' : '?';
-            window.location.replace(window.location.pathname + window.location.search + sep + 'v=44' + window.location.hash);
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=45' + window.location.hash);
         }
     </script>
     <style>
@@ -400,9 +400,14 @@
             margin-bottom: 12px;
         }
         .project-body p { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; flex: 1; }
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
         .btn-live {
             display: inline-block;
-            align-self: flex-start;
             background: var(--primary);
             color: #ffffff;
             text-decoration: none;
@@ -413,6 +418,22 @@
             letter-spacing: 0.3px;
         }
         .btn-live:hover { background: var(--primary-dark); }
+        .btn-music-link {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1.5px solid #38bdf8;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+        }
+        .btn-music-link:hover {
+            background: #bae6fd;
+            color: #0c4a6e;
+        }
 
         footer {
             background: var(--dark-bar);
@@ -596,7 +617,9 @@
                     <h4>Chinh phục &amp; Tổng hợp Môn Toán 12</h4>
                     <div class="tech-line">Môn học yêu thích | Môn Toán</div>
                     <p>Hệ thống công thức, phương pháp giải nhanh và luyện tập chuyên đề môn Toán lớp 12.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
 
@@ -622,7 +645,10 @@
                     <h4>Bộ sưu tập &amp; Nhịp điệu Nhạc xương rồng</h4>
                     <div class="tech-line">♪ Nhạc xương rồng | Năng lượng &amp; Nhịp điệu</div>
                     <p>Khám phá các giai điệu nhạc xương rồng rộn ràng, tạo cảm hứng học tập và thư giãn hiệu quả.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-music-link" href="https://www.youtube.com/results?search_query=nhac+xuong+rong" target="_blank" rel="noopener noreferrer" onclick="playChimeSound()">♪ NGHE BÀI NHẠC ↗</a>
+                        <a class="btn-live" href="#contact" onclick="playClickSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
 
@@ -648,7 +674,9 @@
                     <h4>Thiết kế Giao diện Tone Xanh biển nhạc</h4>
                     <div class="tech-line">Tone xanh biển nhạc | Mát mẻ &amp; Rõ nét</div>
                     <p>Phối màu xanh đại dương kết hợp yếu tố âm nhạc tạo nên bản sắc thị giác hài hòa cho trang cá nhân.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
 
@@ -676,7 +704,9 @@
                     <h4>Website Portfolio Cá Nhân</h4>
                     <div class="tech-line">HTML5 | CSS3 | JavaScript | Web Audio</div>
                     <p>Xây dựng trang hồ sơ cá nhân tích hợp âm thanh tương tác và xuất bản trực tuyến trên GitHub Pages.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
 
@@ -701,7 +731,9 @@
                     <h4>Sổ tay Tổng hợp &amp; Đề cương Ôn tập</h4>
                     <div class="tech-line">Tài liệu học tập | Ôn luyện 12</div>
                     <p>Biên soạn tài liệu tóm tắt kiến thức cốt lõi, ghi chú quan trọng và bài tập luyện tập lớp 12.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
 
@@ -727,7 +759,9 @@
                     <h4>Dự án Học tập &amp; Hoạt động Nhóm</h4>
                     <div class="tech-line">Làm việc nhóm | Lớp 12C1</div>
                     <p>Phối hợp cùng tập thể lớp 12C1 xây dựng nội dung, thuyết trình và hoàn thành các bài tập dự án đúng hạn.</p>
-                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    <div class="project-links">
+                        <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -784,7 +818,6 @@
 
         function toggleMusic() {
             const btn = document.getElementById('soundToggle');
-            // Giai điệu mang nhịp điệu rộn ràng, tươi sáng cho Nhạc xương rồng
             const cactusNotes = [587.33, 739.99, 880.0, 1174.66, 987.77, 880.0, 739.99, 880.0];
             isMusicOn = !isMusicOn;
 
